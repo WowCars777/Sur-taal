@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" />
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sur-Taal Events","description":"Event management and live entertainment: weddings, birthdays, concerts, karaoke, corporate events, sound and lighting, artist management.","telephone":"+918151994622","email":"abidkilledar123@gmail.com","logo":"logo-dark.webp","image":"og-image.jpg","address":{"@type":"PostalAddress","streetAddress":"Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency","addressLocality":"Belagavi","addressRegion":"Karnataka","postalCode":"590016","addressCountry":"IN"},"hasMap":"https://www.google.com/maps/search/?api=1&query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016","sameAs":["https://www.instagram.com/sur_taal_karaokestudio"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sur-Taal Events","description":"Event management and live entertainment: weddings, birthdays, concerts, karaoke, corporate events, sound and lighting, artist management.","telephone":"+918151994622","email":"abidkilledar123@gmail.com","logo":"logo-dark.webp","image":"og-image.jpg","address":{"@type":"PostalAddress","streetAddress":"Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency","addressLocality":"Belagavi","addressRegion":"Karnataka","postalCode":"590016","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":15.8713764,"longitude":74.5295448},"hasMap":"https://www.google.com/maps/search/?api=1&query=15.8713764%2C74.5295448","sameAs":["https://www.instagram.com/sur_taal_karaokestudio"]}
 </script>
 <style>
 :root{--bg:#0a0908;--bg2:#121010;--ink:#f4efe6;--mute:rgba(244,239,230,.66);--gold:#c9a45c;--grad:linear-gradient(120deg,#e6c98a,#a8823e);--line:rgba(201,164,92,.3);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--pad:clamp(20px,5vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
@@ -293,10 +293,27 @@ em{font-style:italic}
 @keyframes x-spin{to{--x-a:360deg}}
 .x-in{position:relative;height:420px;border-radius:26.5px;overflow:hidden;background:#0d0c0b;isolation:isolate}
 .x-in::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,9,8,.55) 100%)}
-.x-in iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;opacity:0;filter:invert(90%) hue-rotate(180deg) saturate(.6) brightness(.9) contrast(1.05);transition:opacity .8s ease-out,filter .6s ease-out}
-.x-map.is-loaded iframe{opacity:1}
-.x-map.is-fail iframe{visibility:hidden}
-@media (hover:hover) and (min-width:900px){.x-in:hover iframe,.x-in:focus-within iframe{filter:invert(90%) hue-rotate(180deg) saturate(.75) brightness(1) contrast(1.05)}}
+.x-leaf{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;transition:opacity .8s ease-out}
+.x-in .leaflet-container{background:#0d0c0b;font:400 13px/1.4 var(--sans)}
+.x-in .leaflet-tile-pane{filter:sepia(.15)}
+.x-map.is-loaded .x-leaf{opacity:1}
+.x-map.is-fail .x-leaf{display:none}
+.x-in .leaflet-control-attribution{background:rgba(10,9,8,.6);color:rgba(244,239,230,.5);font:400 11px/1.4 var(--sans);padding:1px 8px;border-top-left-radius:8px;max-width:calc(100vw - 80px);white-space:normal}
+.x-in .leaflet-control-attribution a{color:rgba(244,239,230,.62)}
+.x-in .leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.x-in .leaflet-bar a{width:36px;height:36px;line-height:36px;background:rgba(12,11,10,.88);color:var(--gold);border-bottom:1px solid var(--line);font:400 20px/36px var(--sans)}
+.x-in .leaflet-bar a:last-child{border-bottom:0}
+.x-in .leaflet-bar a:hover,.x-in .leaflet-bar a:focus-visible{background:#1a1714;color:#e6c98a}
+.x-in .leaflet-bar a.leaflet-disabled{background:rgba(12,11,10,.88);color:rgba(201,164,92,.35)}
+.x-in .leaflet-bottom.leaflet-right .leaflet-control-zoom{margin:0 14px 10px 0}
+.x-pop .leaflet-popup-content-wrapper,.x-pop .leaflet-popup-tip{background:#121010;color:var(--ink);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.x-pop .leaflet-popup-content-wrapper{border-radius:14px}
+.x-pop .leaflet-popup-content{margin:14px 18px;font:400 14px/1.5 var(--sans);max-width:220px}
+.x-pop .leaflet-popup-content strong{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.x-pop .leaflet-popup-content a{display:inline-block;margin-top:8px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.x-pop a.leaflet-popup-close-button{color:var(--mute)}
+.x-hint{position:absolute;left:50%;top:14px;z-index:3;transform:translateX(-50%);display:none;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(12,11,10,.8);color:var(--gold);font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.x-map.is-touch.is-loaded:not(.is-active) .x-hint{display:block}
 /* placeholder */
 .x-ph{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 50%,rgba(201,164,92,.12),transparent 55%),repeating-linear-gradient(0deg,rgba(201,164,92,.06) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(201,164,92,.06) 0 1px,transparent 1px 56px),#0d0c0b}
 .x-ph::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:18px}
@@ -307,14 +324,13 @@ em{font-style:italic}
 .x-map.is-fail .x-ph-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center}
 .x-ph-fail p:not(.lbl){font:400 20px/1.4 var(--serif);margin:0 0 6px;max-width:30ch;overflow-wrap:anywhere}
 .x-ph-fail .lbl{margin:0}
-.x-map.is-fail .x-marker{display:none}
-/* marker */
-.x-marker{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3;pointer-events:none}
-.x-ring{position:absolute;left:-64px;top:-20px;width:128px;height:40px;border-radius:50%;border:1.5px solid var(--x-or);opacity:0;animation:x-radar 2.8s ease-out infinite}
+/* marker (Leaflet divIcon, anchored at its tip) */
+.x-marker{width:0;height:0;background:none;border:0;overflow:visible}
+.x-ring{position:absolute;left:-64px;top:-20px;width:128px;height:40px;border-radius:50%;border:1.5px solid var(--x-or);opacity:0;pointer-events:none;animation:x-radar 2.8s ease-out infinite}
 .x-ring--2{border-color:#e6c98a;animation-delay:1.4s}
 @keyframes x-radar{0%{transform:scale(.15);opacity:.95}100%{transform:scale(1);opacity:0}}
-.x-shadow{position:absolute;left:-12px;top:-4px;width:24px;height:8px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(2px)}
-.x-pin{position:absolute;left:-29px;top:-72px;width:58px;height:58px;display:grid;place-items:center;animation:x-bob 3s ease-in-out infinite}
+.x-shadow{position:absolute;left:-12px;top:-4px;width:24px;height:8px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(2px);pointer-events:none}
+.x-pin{position:absolute;left:-29px;top:-72px;width:58px;height:58px;display:grid;place-items:center;cursor:pointer;animation:x-bob 3s ease-in-out infinite}
 .x-pin::before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#f0d79c,#c9a45c 50%,var(--x-or));box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.2)}
 .x-pin span{position:relative;width:44px;height:44px;border-radius:50%;background:#0a0908;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
 .x-pin img{width:32px;height:32px}
@@ -336,7 +352,7 @@ em{font-style:italic}
 @media (min-width:900px){.x-map.is-fail .x-ph-fail{left:auto;right:48px;width:min(320px,calc(100% - 520px));padding:0}}
 @media (max-width:899px){.x-in{height:380px}.x-panel{position:relative;left:auto;bottom:auto;width:auto;margin-top:14px;background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:599px){.x-in{height:320px}.x-frame{border-radius:22px}.x-in{border-radius:20.5px}.js .x-map.in .x-frame{clip-path:inset(0 0 0 0 round 22px)}.x-panel{padding:20px}.x-panel address{font-size:18px}}
-@media (prefers-reduced-motion:reduce){.x-frame,.x-ring,.x-pin,.x-ph-load{animation:none!important}.x-ring{display:none}.js .x-frame,.js .x-panel{opacity:1;clip-path:none;transform:none;filter:none;transition:none}.x-in iframe{transition:none}}
+@media (prefers-reduced-motion:reduce){.x-frame,.x-ring,.x-pin,.x-ph-load{animation:none!important}.x-ring{display:none}.js .x-frame,.js .x-panel{opacity:1;clip-path:none;transform:none;filter:none;transition:none}.x-leaf{transition:none}}
 /* footer */
 .ft{border-top:1px solid var(--line);padding:clamp(70px,9vw,120px) 0 40px;text-align:center}
 .ft-logo{height:120px;width:auto;max-width:100%;margin:0 auto}
@@ -507,7 +523,7 @@ em{font-style:italic}
         <li class="rv"><svg class="ic"><use href="#i-phone"/></svg><div><p class="lbl">Call</p><a href="tel:+919731321286">97313 21286</a><a href="tel:+918151994622">81519 94622</a></div></li>
         <li class="rv"><svg class="ic"><use href="#i-mail"/></svg><div><p class="lbl">Email</p><a href="mailto:abidkilledar123@gmail.com">abidkilledar123@gmail.com</a></div></li>
         <li class="rv"><svg class="ic"><use href="#i-ig"/></svg><div><p class="lbl">Instagram</p><a href="https://www.instagram.com/sur_taal_karaokestudio?hvrq=dml6cnR5M3lqdndk" target="_blank" rel="noopener">@sur_taal_karaokestudio</a></div></li>
-        <li class="rv" id="locRow"><svg class="ic"><use href="#i-pin"/></svg><div><p class="lbl">Location</p><a id="locTxt" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a></div></li>
+        <li class="rv" id="locRow"><svg class="ic"><use href="#i-pin"/></svg><div><p class="lbl">Location</p><a id="locTxt" href="https://www.google.com/maps/search/?api=1&amp;query=15.8713764%2C74.5295448" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a></div></li>
       </ul>
       <a class="btn btn-g rv" href="https://wa.me/918151994622" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
     </div>
@@ -555,21 +571,19 @@ em{font-style:italic}
             <div class="x-ph-fail">
               <p class="lbl">Hotel Nayaab</p>
               <p>Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</p>
-              <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+              <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=15.8713764,74.5295448" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
             </div>
           </div>
-          <iframe data-src="https://www.google.com/maps?q=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Sur-Taal Events, Hotel Nayaab, Belagavi"></iframe>
-          <div class="x-marker" aria-hidden="true">
-            <span class="x-ring"></span><span class="x-ring x-ring--2"></span><span class="x-shadow"></span>
-            <span class="x-pin"><span><img src="logo-icon.png" alt="" width="32" height="32" loading="lazy" /></span></span>
-          </div>
+          <div class="x-leaf" id="xLeaf" role="region" aria-label="Map to Sur-Taal Events, Hotel Nayaab, Belagavi"></div>
+          <button type="button" class="x-hint" id="xHint">Tap to interact</button>
+          <template id="xPinTpl"><span class="x-ring"></span><span class="x-ring x-ring--2"></span><span class="x-shadow"></span><span class="x-pin"><span><img src="logo-icon.png" alt="" width="32" height="32" /></span></span></template>
         </div>
       </div>
       <div class="x-panel">
         <h3>SUR-TAAL EVENTS</h3>
         <address>Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</address>
         <div class="x-acts">
-          <a class="btn btn-g" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+          <a class="btn btn-g" href="https://www.google.com/maps/dir/?api=1&amp;destination=15.8713764,74.5295448" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
           <a class="btn btn-o" href="tel:+918151994622" aria-label="Call 81519 94622"><svg class="ic"><use href="#i-phone"/></svg>Call</a>
           <a class="btn btn-o" href="https://wa.me/918151994622" target="_blank" rel="noopener" aria-label="WhatsApp 81519 94622"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
@@ -581,29 +595,103 @@ em{font-style:italic}
 (function () {
   var box = document.getElementById("xMap");
   if (!box) return;
-  var fr = box.querySelector("iframe"), loaded = false, timer;
-  var load = function () {
-    if (fr.getAttribute("src")) return;
-    if (navigator.onLine === false) { box.classList.add("is-fail"); return; }
-    fr.addEventListener("load", function () {
-      if (!fr.getAttribute("src")) return;
-      loaded = true; clearTimeout(timer);
-      box.classList.remove("is-fail"); box.classList.add("is-loaded");
-    });
-    fr.addEventListener("error", function () { box.classList.add("is-fail"); });
-    timer = setTimeout(function () { if (!loaded) box.classList.add("is-fail"); }, 12000);
-    fr.setAttribute("src", fr.dataset.src);
+  var LL = [15.8713764, 74.5295448], CITY = [15.8497, 74.4977];
+  var DIR = "https://www.google.com/maps/dir/?api=1&destination=15.8713764,74.5295448";
+  var el = document.getElementById("xLeaf"), hint = document.getElementById("xHint");
+  var frame = box.querySelector(".x-frame"), tpl = document.getElementById("xPinTpl");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var touch = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var map = null, started = false, failed = false, gotTile = false, revealed = false, flown = false, timer;
+
+  var fail = function () {
+    if (gotTile || failed) return;
+    failed = true; clearTimeout(timer);
+    box.classList.remove("is-loaded"); box.classList.add("is-fail");
   };
+  var fly = function () {
+    if (!map || !revealed || flown || failed) return;
+    flown = true;
+    map.invalidateSize();
+    if (reduce) map.setView(LL, 17, { animate: false });
+    else map.flyTo(LL, 17, { duration: 2.2 });
+  };
+  var activate = function () {
+    if (!map || box.classList.contains("is-active")) return;
+    box.classList.add("is-active");
+    map.scrollWheelZoom.enable();
+    map.dragging.enable();
+  };
+  var init = function () {
+    if (map || failed) return;
+    var L = window.L;
+    if (!L || !L.map) { fail(); return; }
+    try {
+      map = L.map(el, {
+        center: reduce ? LL : CITY, zoom: reduce ? 17 : 12,
+        zoomControl: false, attributionControl: false, scrollWheelZoom: false,
+        dragging: !touch, tap: false,
+        zoomAnimation: !reduce, fadeAnimation: !reduce, markerZoomAnimation: !reduce
+      });
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control.attribution({ position: "bottomright", prefix: false }).addTo(map);
+      var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd", maxZoom: 20,
+        attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+      });
+      tiles.on("tileload", function () {
+        if (failed || gotTile) return;
+        gotTile = true; clearTimeout(timer);
+        box.classList.add("is-loaded");
+      });
+      tiles.on("tileerror", function () { if (!gotTile) setTimeout(function () { if (!gotTile) fail(); }, 1500); });
+      tiles.addTo(map);
+      var icon = L.divIcon({ className: "x-marker", html: tpl.innerHTML, iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -74] });
+      L.marker(LL, { icon: icon, title: "Sur-Taal Events, Hotel Nayaab", alt: "Sur-Taal Events", riseOnHover: true })
+        .addTo(map)
+        .bindPopup('<strong>Sur-Taal Events</strong>Hotel Nayaab, Mahantesh Nagar, Belagavi<br /><a href="' + DIR + '" target="_blank" rel="noopener">Get directions</a>', { className: "x-pop", maxWidth: 240 });
+      map.once("click", activate);
+      map.on("popupopen", activate);
+      if (touch) box.classList.add("is-touch");
+      fly();
+    } catch (e) { fail(); }
+  };
+  var load = function () {
+    if (started) return;
+    started = true;
+    if (navigator.onLine === false) { fail(); return; }
+    timer = setTimeout(fail, 10000);
+    var pending = 2, done = function () { if (--pending === 0) init(); };
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.onload = done; css.onerror = done;
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.onload = done; js.onerror = fail;
+    document.head.appendChild(js);
+  };
+  var reveal = function () {
+    box.classList.add("in");
+    var finished = false, end = function () {
+      if (finished) return;
+      finished = true; revealed = true;
+      if (map) map.invalidateSize();
+      fly();
+    };
+    frame.addEventListener("transitionend", function (e) { if (e.target === frame) end(); });
+    setTimeout(end, reduce ? 50 : 1100);
+  };
+  hint.addEventListener("click", activate);
   if ("IntersectionObserver" in window) {
     var near = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { load(); near.disconnect(); }
     }, { rootMargin: "600px 0px" });
     near.observe(box);
     var seen = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { box.classList.add("in"); seen.disconnect(); }
+      if (es.some(function (e) { return e.isIntersecting; })) { reveal(); seen.disconnect(); }
     }, { threshold: 0.2 });
     seen.observe(box);
-  } else { load(); box.classList.add("in"); }
+  } else { load(); reveal(); }
 })();
 </script>
 </main>
@@ -621,7 +709,7 @@ em{font-style:italic}
       <a href="mailto:abidkilledar123@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
       <a href="tel:+918151994622" aria-label="Phone"><svg class="ic"><use href="#i-phone"/></svg></a>
     </div>
-    <p class="ft-addr" id="ftLoc"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a></p>
+    <p class="ft-addr" id="ftLoc"><a href="https://www.google.com/maps/search/?api=1&amp;query=15.8713764%2C74.5295448" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a></p>
     <p class="ft-c">© 2026 <span class="x-nw">Sur-Taal</span> Events. All rights reserved.</p>
   </div>
 </footer>
@@ -660,7 +748,7 @@ em{font-style:italic}
 // Business address. Leave "" to hide the Location row in Contact.
 // e.g. "Vidyanagar, Hubballi, Karnataka 580031"
 const BUSINESS_ADDRESS = "Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016";
-const BUSINESS_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016";
+const BUSINESS_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=15.8713764%2C74.5295448";
 
 const WHATSAPP = "918151994622";
 
