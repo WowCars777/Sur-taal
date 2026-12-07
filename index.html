@@ -283,6 +283,60 @@ em{font-style:italic}
 .ok-s{width:56px;height:56px;margin:0 auto 18px}
 .ok h3{font:400 32px/1.2 var(--serif);margin:0 0 12px}
 .ok a{color:var(--gold)}
+/* find us map */
+@property --x-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.x-find{--x-or:#e8772e;padding:0 0 clamp(90px,12vw,160px)}
+.x-find .lbl{margin-bottom:16px}
+.x-find .sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.x-map{position:relative}
+.x-frame{position:relative;padding:1.5px;border-radius:28px;background:conic-gradient(from var(--x-a),rgba(201,164,92,.16) 0deg,rgba(201,164,92,.16) 200deg,#e6c98a 270deg,var(--x-or) 310deg,rgba(201,164,92,.16) 360deg);animation:x-spin 9s linear infinite;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+@keyframes x-spin{to{--x-a:360deg}}
+.x-in{position:relative;height:420px;border-radius:26.5px;overflow:hidden;background:#0d0c0b;isolation:isolate}
+.x-in::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,9,8,.55) 100%)}
+.x-in iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;opacity:0;filter:invert(90%) hue-rotate(180deg) saturate(.6) brightness(.9) contrast(1.05);transition:opacity .8s ease-out,filter .6s ease-out}
+.x-map.is-loaded iframe{opacity:1}
+.x-map.is-fail iframe{visibility:hidden}
+@media (hover:hover) and (min-width:900px){.x-in:hover iframe,.x-in:focus-within iframe{filter:invert(90%) hue-rotate(180deg) saturate(.75) brightness(1) contrast(1.05)}}
+/* placeholder */
+.x-ph{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 50%,rgba(201,164,92,.12),transparent 55%),repeating-linear-gradient(0deg,rgba(201,164,92,.06) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(201,164,92,.06) 0 1px,transparent 1px 56px),#0d0c0b}
+.x-ph::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:18px}
+.x-ph-load{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);white-space:nowrap;animation:x-blink 1.6s ease-in-out infinite}
+@keyframes x-blink{50%{opacity:.4}}
+.x-map.is-loaded .x-ph-load,.x-map.is-fail .x-ph-load{display:none}
+.x-ph-fail{display:none}
+.x-map.is-fail .x-ph-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center}
+.x-ph-fail p:not(.lbl){font:400 20px/1.4 var(--serif);margin:0 0 6px;max-width:30ch;overflow-wrap:anywhere}
+.x-ph-fail .lbl{margin:0}
+.x-map.is-fail .x-marker{display:none}
+/* marker */
+.x-marker{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3;pointer-events:none}
+.x-ring{position:absolute;left:-64px;top:-20px;width:128px;height:40px;border-radius:50%;border:1.5px solid var(--x-or);opacity:0;animation:x-radar 2.8s ease-out infinite}
+.x-ring--2{border-color:#e6c98a;animation-delay:1.4s}
+@keyframes x-radar{0%{transform:scale(.15);opacity:.95}100%{transform:scale(1);opacity:0}}
+.x-shadow{position:absolute;left:-12px;top:-4px;width:24px;height:8px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(2px)}
+.x-pin{position:absolute;left:-29px;top:-72px;width:58px;height:58px;display:grid;place-items:center;animation:x-bob 3s ease-in-out infinite}
+.x-pin::before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#f0d79c,#c9a45c 50%,var(--x-or));box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.2)}
+.x-pin span{position:relative;width:44px;height:44px;border-radius:50%;background:#0a0908;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
+.x-pin img{width:32px;height:32px}
+@keyframes x-bob{50%{transform:translateY(-6px)}}
+/* info panel */
+.x-panel{position:absolute;left:28px;bottom:28px;z-index:4;width:min(420px,calc(100% - 56px));padding:24px 26px;border-radius:20px;background:rgba(12,11,10,.68);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.x-panel h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 12px/1.4 var(--sans);letter-spacing:.3em;color:var(--gold)}
+.x-panel h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--x-or);box-shadow:0 0 0 4px rgba(232,119,46,.2)}
+.x-panel address{font:400 20px/1.4 var(--serif);font-style:normal;margin:0 0 18px;overflow-wrap:anywhere}
+.x-acts{display:flex;flex-wrap:wrap;gap:8px}
+.x-acts .btn{flex:1 1 0;min-width:0;min-height:46px;padding:0 12px;gap:8px;letter-spacing:.12em;border-radius:999px}
+.x-acts .btn:first-child{flex-basis:100%}
+.x-acts .ic{width:16px;height:16px}
+/* reveal */
+.js .x-frame{opacity:0;clip-path:inset(10% 8% 10% 8% round 28px);transform:scale(.96);filter:blur(12px);transition:opacity .9s ease-out,clip-path .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s ease-out}
+.js .x-map.in .x-frame{opacity:1;clip-path:inset(0 0 0 0 round 28px);transform:none;filter:none}
+.js .x-panel{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out .75s,transform .8s cubic-bezier(.16,1,.3,1) .75s}
+.js .x-map.in .x-panel{opacity:1;transform:none}
+@media (min-width:900px){.x-map.is-fail .x-ph-fail{left:auto;right:48px;width:min(320px,calc(100% - 520px));padding:0}}
+@media (max-width:899px){.x-in{height:380px}.x-panel{position:relative;left:auto;bottom:auto;width:auto;margin-top:14px;background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:599px){.x-in{height:320px}.x-frame{border-radius:22px}.x-in{border-radius:20.5px}.js .x-map.in .x-frame{clip-path:inset(0 0 0 0 round 22px)}.x-panel{padding:20px}.x-panel address{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.x-frame,.x-ring,.x-pin,.x-ph-load{animation:none!important}.x-ring{display:none}.js .x-frame,.js .x-panel{opacity:1;clip-path:none;transform:none;filter:none;transition:none}.x-in iframe{transition:none}}
 /* footer */
 .ft{border-top:1px solid var(--line);padding:clamp(70px,9vw,120px) 0 40px;text-align:center}
 .ft-logo{height:120px;width:auto;max-width:100%;margin:0 auto}
@@ -453,7 +507,7 @@ em{font-style:italic}
         <li class="rv"><svg class="ic"><use href="#i-phone"/></svg><div><p class="lbl">Call</p><a href="tel:+919731321286">97313 21286</a><a href="tel:+918151994622">81519 94622</a></div></li>
         <li class="rv"><svg class="ic"><use href="#i-mail"/></svg><div><p class="lbl">Email</p><a href="mailto:abidkilledar123@gmail.com">abidkilledar123@gmail.com</a></div></li>
         <li class="rv"><svg class="ic"><use href="#i-ig"/></svg><div><p class="lbl">Instagram</p><a href="https://www.instagram.com/sur_taal_karaokestudio?hvrq=dml6cnR5M3lqdndk" target="_blank" rel="noopener">@sur_taal_karaokestudio</a></div></li>
-        <li class="rv" id="locRow"><svg class="ic"><use href="#i-pin"/></svg><div><p class="lbl">Location</p><a id="locTxt" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a><a id="locLink" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a></div></li>
+        <li class="rv" id="locRow"><svg class="ic"><use href="#i-pin"/></svg><div><p class="lbl">Location</p><a id="locTxt" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener">Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</a></div></li>
       </ul>
       <a class="btn btn-g rv" href="https://wa.me/918151994622" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
     </div>
@@ -486,6 +540,72 @@ em{font-style:italic}
     </div>
   </div>
 </section>
+
+<section class="x-find" id="find" aria-labelledby="findH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="lbl">Visit us</p>
+      <h2 class="h2" id="findH">Find Us in <em>Belagavi</em></h2>
+    </div>
+    <div class="x-map" id="xMap">
+      <div class="x-frame">
+        <div class="x-in">
+          <div class="x-ph">
+            <p class="lbl x-ph-load">Loading map</p>
+            <div class="x-ph-fail">
+              <p class="lbl">Hotel Nayaab</p>
+              <p>Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</p>
+              <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+            </div>
+          </div>
+          <iframe data-src="https://www.google.com/maps?q=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Sur-Taal Events, Hotel Nayaab, Belagavi"></iframe>
+          <div class="x-marker" aria-hidden="true">
+            <span class="x-ring"></span><span class="x-ring x-ring--2"></span><span class="x-shadow"></span>
+            <span class="x-pin"><span><img src="logo-icon.png" alt="" width="32" height="32" loading="lazy" /></span></span>
+          </div>
+        </div>
+      </div>
+      <div class="x-panel">
+        <h3>SUR-TAAL EVENTS</h3>
+        <address>Hotel Nayaab, Mahantesh Nagar, Opposite Mayur Presidency, Belagavi, Karnataka 590016</address>
+        <div class="x-acts">
+          <a class="btn btn-g" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Nayaab%2C%20Mahantesh%20Nagar%2C%20Belagavi%20590016" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+          <a class="btn btn-o" href="tel:+918151994622" aria-label="Call 81519 94622"><svg class="ic"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn btn-o" href="https://wa.me/918151994622" target="_blank" rel="noopener" aria-label="WhatsApp 81519 94622"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById("xMap");
+  if (!box) return;
+  var fr = box.querySelector("iframe"), loaded = false, timer;
+  var load = function () {
+    if (fr.getAttribute("src")) return;
+    if (navigator.onLine === false) { box.classList.add("is-fail"); return; }
+    fr.addEventListener("load", function () {
+      if (!fr.getAttribute("src")) return;
+      loaded = true; clearTimeout(timer);
+      box.classList.remove("is-fail"); box.classList.add("is-loaded");
+    });
+    fr.addEventListener("error", function () { box.classList.add("is-fail"); });
+    timer = setTimeout(function () { if (!loaded) box.classList.add("is-fail"); }, 12000);
+    fr.setAttribute("src", fr.dataset.src);
+  };
+  if ("IntersectionObserver" in window) {
+    var near = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { load(); near.disconnect(); }
+    }, { rootMargin: "600px 0px" });
+    near.observe(box);
+    var seen = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { box.classList.add("in"); seen.disconnect(); }
+    }, { threshold: 0.2 });
+    seen.observe(box);
+  } else { load(); box.classList.add("in"); }
+})();
+</script>
 </main>
 
 <footer class="ft">
@@ -771,7 +891,6 @@ const REVIEWS = [
     const mapsUrl = BUSINESS_MAPS_URL || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(BUSINESS_ADDRESS);
     $("#locTxt").textContent = BUSINESS_ADDRESS;
     $("#locTxt").href = mapsUrl;
-    $("#locLink").href = mapsUrl;
     $("#ftLoc a").textContent = BUSINESS_ADDRESS;
     $("#ftLoc a").href = mapsUrl;
     $("#locRow").hidden = false;
